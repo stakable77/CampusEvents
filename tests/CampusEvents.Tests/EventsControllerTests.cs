@@ -130,4 +130,50 @@ public class EventsControllerTests
 			Assert.Equal(StatusCodes.Status404NotFound, controller.Response.StatusCode);
 		}
 	}
+
+	[Fact]
+	public async Task Details_PublishedEvent_ReturnsEventWithCategoryAndOrganizer()
+	{
+		var clock = FixedClock();
+		var now = clock.GetLocalNow().DateTime;
+		await using var database = await IsolatedSqlServerDatabase.CreateAsync();
+		int publishedId;
+
+		await using (var arrange = database.CreateContext())
+		{
+			var category = new Category { Name = "Career" };
+			var organizer = new ApplicationUser
+			{
+				Id = "published-details-organizer",
+				DisplayName = "Career Services"
+			};
+			arrange.Categories.Add(category);
+			arrange.Users.Add(organizer);
+			await arrange.SaveChangesAsync();
+			var published = MakeEvent("Public Workshop", EventStatus.Published, now.AddDays(5), category.Id, organizer.Id);
+			arrange.Events.Add(published);
+			await arrange.SaveChangesAsync();
+			publishedId = published.Id;
+		}
+
+		await using var verify = database.CreateContext();
+		var controller = new EventsController(NullLogger<EventsController>.Instance, verify, clock)
+		{
+			ControllerContext = new ControllerContext
+			{
+				HttpContext = new DefaultHttpContext()
+			}
+		};
+
+		var result = Assert.IsType<ViewResult>(await controller.Details(publishedId));
+		var model = Assert.IsType<Event>(result.Model);
+
+		Assert.Equal(publishedId, model.Id);
+		Assert.Equal("Public Workshop", model.Title);
+		Assert.NotNull(model.Category);
+		Assert.Equal("Career", model.Category.Name);
+		Assert.NotNull(model.Organizer);
+		Assert.Equal("Career Services", model.Organizer.DisplayName);
+		Assert.Equal(StatusCodes.Status200OK, controller.Response.StatusCode);
+	}
 }

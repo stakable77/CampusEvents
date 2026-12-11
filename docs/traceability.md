@@ -32,7 +32,7 @@
 
 - Check date: 2026-12-11
 - Database: SQL Server LocalDB, `CampusEventsDb`
-- Last repository commit: [Pending]
+- Last repository commit: [96d747d]
 
 | Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@
 | FR-SRH-003 | `EventsController.Details`; `Views/Events/Details.cshtml` | Draft/missing-ID 404 test; Details in browser | IMPLEMENTED—UNVERIFIED | Controlled 404. |
 | BR-EVT-001 / 003 / 004, BR-CAT-002 | `ApplicationDbContext`; `InitialCemsCatalog` migration | Constraint and FK inspection | IMPLEMENTED—UNVERIFIED | Check constraints and restricted delete. |
 
-**Evidence context:** Date: 2026-12-11 | Environment / dataset: Windows, LocalDB, 5 seed Events | Observed outcome: `dotnet build` succeeded; `dotnet test`: 2 passed, 0 failed, 0 skipped; manual checks below | Commit: Pending
+**Evidence context:** Date: 2026-12-11 | Environment / dataset: Windows, LocalDB, 5 seed Events | Observed outcome: `dotnet build` succeeded; `dotnet test`: 2 passed, 0 failed, 0 skipped; manual checks below | Commit: 96d747d
 
 ## Manual checks
 
