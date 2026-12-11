@@ -3,7 +3,7 @@
 - Check date: 2026-12-11
 - Environment: Windows 11, .NET SDK 10.0.404, SQL Server LocalDB
 - Datasets: `CampusEventsDb` (2 public Events) for the search and Category checks; the disposable `CampusEventsPractice` database (55 public Events) for the pagination checks
-- Last repository commit: [Pending]
+- Last repository commit: [47b559f]
 
 | Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
@@ -17,4 +17,4 @@
 | NFR-ACC-001–003 / NFR-COM-002 | `Index.cshtml`, `site.css` | Keyboard and narrow-viewport observation: not individually recorded | PARTIAL | Record the actual observations |
 | UC-001 / AC-001 / AC-010 | Catalog and automated checks | See rows above | PARTIAL | Registration availability and Cancelled Details remain open |
 
-**Evidence context:** Date: 2026-12-11 | Environment / dataset: Windows 11, LocalDB, `CampusEventsDb` and `CampusEventsPractice` | Procedure: `dotnet test` and manual browser scenarios | Observed outcome: `dotnet test`: total 18, succeeded 18, failed 0, skipped 0 (14 direct-controller cases, 3 HTTP cases, 1 Lesson 2 Details test); manual scenarios as listed above | Commit: Pending
+**Evidence context:** Date: 2026-12-11 | Environment / dataset: Windows 11, LocalDB, `CampusEventsDb` and `CampusEventsPractice` | Procedure: `dotnet test` and manual browser scenarios | Observed outcome: `dotnet test`: total 18, succeeded 18, failed 0, skipped 0 (14 direct-controller cases, 3 HTTP cases, 1 Lesson 2 Details test); manual scenarios as listed above | Commit: 47b559f
