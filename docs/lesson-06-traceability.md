@@ -2,7 +2,7 @@
 
 - Check date: 2026-12-11
 - Environment: Windows 11, .NET SDK 10.0.404, `net10.0`, SQL Server LocalDB (`CampusEventsDb` for manual checks; an isolated per-test database for automated tests)
-- Last repository commit: [pending]
+- Last repository commit: [22d28bf]
 - Automated results: `dotnet test`: total 57, succeeded 57, failed 0, skipped 0 (37 inherited from Lessons 2 to 5 minus one superseded case, plus the new lifecycle cases)
 - Manual observations (browser, 2026-12-11, signed in as the seeded Organizer): Publish a future Draft, Cancel a Published Event, Cancelled Event direct Details, Delete Draft confirmation (Keep Event and Permanently Delete Draft) and Edit of a Published Event all worked as expected
 - Observed deviation: a GET to `/Events/DeleteConfirmed/{id}` returned HTTP 404; the lesson text expects 405. In both cases the POST-only action is not served and the Draft is not deleted, so the test accepts either status.
