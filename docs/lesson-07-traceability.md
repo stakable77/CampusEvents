@@ -2,7 +2,7 @@
 
 - Check date: 2026-12-11
 - Environment: Windows 11, .NET SDK 10.0.404, `net10.0`, SQL Server LocalDB (`CampusEventsDb` for manual checks; an isolated per-test database with real migrations for automated tests), fixed UTC-04 test clock
-- Last repository commit: Pending (recorded in the reference commit that follows)
+- Last repository commit: [bf33ce8]
 - Automated results: `dotnet test`: total 68, succeeded 68, failed 0, skipped 0 (57 inherited plus 3 `RegistrationServiceTests` and 8 new HTTP cases, which include 2 `[Theory]` cases for ordered Register and Edit)
 - Manual observations (browser, 2026-12-11, Development database, a normal account plus the seeded Organizer): Register on a future Published Event confirmed and raised the current count; My Registrations listed the Event; Cancel My Registration removed it and released the place; all worked as expected
 - Not executed: the two-session SQL lock observation, and the manual duplicate, forged-ID, exact-start and Cancelled-Event cancellation scenarios (the first two have automated coverage)
