@@ -2,7 +2,7 @@
 
 - Check date: 2026-12-11
 - Environment: Windows 11, .NET SDK 10.0.404, `net10.0`, SQL Server LocalDB (`CampusEventsDb` for manual checks; an isolated per-test database for automated tests)
-- Last repository commit: [pending]
+- Last repository commit: [d1862ce]
 - Automated results: `dotnet test`: total 37, succeeded 37, failed 0, skipped 0 (26 inherited from Lessons 2 to 4, 11 new Organizer HTTP and persistence cases)
 - Manual observations (browser, 2026-12-11, signed in as the seeded Organizer and as an ordinary account): Organizer Events link and Manage list, Create with valid and invalid input, Edit of a Draft, and `/Events/Manage` as an ordinary account all behaved as expected
 
