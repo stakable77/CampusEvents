@@ -376,8 +376,11 @@ public class EventsControllerTests
 		};
 
 		var result = Assert.IsType<ViewResult>(await controller.Details(publishedId));
-		var model = Assert.IsType<Event>(result.Model);
+		var details = Assert.IsType<EventDetailsViewModel>(result.Model);
+		var model = details.EventItem;
 
+		Assert.Equal(0, details.CurrentRegistrationCount);
+		Assert.False(details.IsCurrentUserRegistered);
 		Assert.Equal(publishedId, model.Id);
 		Assert.Equal("Public Workshop", model.Title);
 		Assert.NotNull(model.Category);

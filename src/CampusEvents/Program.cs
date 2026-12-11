@@ -1,5 +1,6 @@
 using CampusEvents.Data;
 using CampusEvents.Models;
+using CampusEvents.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -34,6 +35,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Supply the system clock to time-dependent application code.
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+
+builder.Services.AddScoped<RegistrationService>();
 
 var app = builder.Build();
 
