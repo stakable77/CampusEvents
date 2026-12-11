@@ -2,7 +2,7 @@
 
 - Check date: 2026-12-11
 - Environment: Windows 11, .NET SDK 10.0.404, `net10.0`, SQL Server LocalDB (`CampusEventsDb` for Development; a per-test isolated LocalDB database for automated tests)
-- Last repository commit: [pending]
+- Last repository commit: [63ecbd5]
 - Automated results: `dotnet test`: total 26, succeeded 26, failed 0, skipped 0 (18 inherited from Lessons 2 and 3, 8 new authentication HTTP tests)
 - Manual observations: browser, 2026-12-11, no credentials recorded
 - Migration upgrade: `AddIdentityAuthentication` applied to `CampusEventsDb`. Before and after, `seed-organizer-001` ("Campus Events Office") still exists, Events 1 to 5 keep `OrganizerId = seed-organizer-001`, and 7 `AspNet*` tables exist. The generated `Up` only adds columns and tables; every `Drop` operation is inside `Down`.
