@@ -1,21 +1,21 @@
-# CEMS Lesson 6 — Working Traceability Evidence
+# Lesson 6 - Traceability and Test Evidence
 
-- Check date: 2026-12-11
-- Environment: Windows 11, .NET SDK 10.0.404, `net10.0`, SQL Server LocalDB (`CampusEventsDb` for manual checks; an isolated per-test database for automated tests)
-- Last repository commit: [22d28bf]
-- Automated results: `dotnet test`: total 57, succeeded 57, failed 0, skipped 0 (37 inherited from Lessons 2 to 5 minus one superseded case, plus the new lifecycle cases)
-- Manual observations (browser, 2026-12-11, signed in as the seeded Organizer): Publish a future Draft, Cancel a Published Event, Cancelled Event direct Details, Delete Draft confirmation (Keep Event and Permanently Delete Draft) and Edit of a Published Event all worked as expected
-- Observed deviation: a GET to `/Events/DeleteConfirmed/{id}` returned HTTP 404; the lesson text expects 405. In both cases the POST-only action is not served and the Draft is not deleted, so the test accepts either status.
+- Date: 2026-12-11
+- Environment: Windows 11, .NET SDK 10.0.404, SQL Server LocalDB (`CampusEventsDb` for manual checks; a separate temporary database per automated test)
+- Commit: [22d28bf]
+- Automated tests: 57 run, 57 passed (the earlier tests, minus one that was replaced, plus the new Event lifecycle tests)
+- Manual checks (browser, 2026-12-11, as the seed Organizer): Publish a future Draft, Cancel a Published Event, open a Cancelled Event directly, Delete a Draft (both Keep Event and Permanently Delete), and Edit a Published Event all worked as expected.
+- Difference from the lesson: a GET to `/Events/DeleteConfirmed/{id}` returned 404, and the lesson expects 405. Either way the POST-only action is not served and the Draft is not deleted, so the test accepts 404 or 405. I did not find the cause.
 
-| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| Requirement | What implements it | How it was checked | Status | Notes |
 | --- | --- | --- | --- | --- |
-| UC-005, FR-EVT-007, BR-EVT-002 | `EventsController.Publish`, Manage POST form, injected clock | HTTP tests: Publish success, Published or Cancelled refused, exact-start and past-start refused, rows unchanged; manual Publish | VERIFIED FOR LESSON SLICE | Current-state eligibility and persisted transition |
-| FR-EVT-008, BR-EVT-005, FR-SRH-001–002, FR-SRH-009 | Inherited Index search, category and page-size query | HTTP test: Event absent before Publish, present after Publish, absent after Cancel with search, Category and page size 25; manual `/Events` check | VERIFIED FOR LESSON SLICE | 10/25/50 page sizes and ordering retained |
-| FR-EVT-009, BR-EVT-006 | `EventsController.Cancel`, Manage POST form | HTTP tests: Cancel success, Draft or Cancelled refused, exact-start and past-start refused; manual Cancel | VERIFIED FOR LESSON SLICE | Rows compared before and after each refusal |
-| FR-EVT-010, FR-SRH-008, BR-EVT-007 | Persisted Cancelled state; Details accepts Published and Cancelled | HTTP test: Cancelled Details returns 200 with the cancellation notice and is absent from the catalog; manual direct link | VERIFIED FOR LESSON SLICE | Draft and missing Details still return 404 |
-| FR-EVT-011, BR-EVT-008 | Delete confirmation GET; guarded `DeleteConfirmed` POST | HTTP tests: GET does not write, POST deletes an owned Draft, Published, Cancelled and foreign IDs refused; manual Keep Event and delete | PARTIAL | Needs a current-Registration count check (Registrations not built yet) |
-| FR-EVT-004, FR-EVT-006, BR-EVT-009–010 | Draft and Published Edit; Category validation; Cancelled rejection | HTTP tests: valid Published update keeps owner, status and creation time; invalid Category leaves the row unchanged; Cancelled Edit refused; manual Published Edit | PARTIAL | Needs an authoritative Registration count and capacity floor |
-| FR-EVT-005, FR-ACC-006, BR-AUT-001–002, BR-AUT-004 | Owned Manage and per-action role and ownership checks | HTTP tests: anonymous and Participant denied, foreign owner gets 404 on Publish and Cancel with the row unchanged | PARTIAL | Organizer endpoints secured; Participant and Administrator endpoints are still to come |
-| NFR-SEC-001, NFR-SEC-003 | Role and owner guards; POST antiforgery | HTTP tests: Publish, Cancel, DeleteConfirmed and Edit without a token or without the role make no change | VERIFIED FOR LESSON SLICE | Checks are enforced on the server, not by hidden buttons |
-| NFR-USA-003–004, NFR-ACC-001–003 | Confirmation View, status and error messages, semantic controls and CSS | Messages and confirmation page seen in the browser; keyboard-only, focus and narrow-viewport checks not recorded | IMPLEMENTED—UNVERIFIED | Record focus order and responsive observations |
-| NFR-REL-001–002, AC-003, AC-005, AC-009–010 | Guarded mutations, persisted Event entity, cumulative suite | 57 of 57 tests passed | PARTIAL | One workflow only; Registration and capacity coverage still to come |
+| UC-005, FR-EVT-007, BR-EVT-002 | `EventsController.Publish`, POST form in Manage, injected clock | HTTP tests: Publish works; Published or Cancelled Events, an exact start time and a past start are refused and rows stay the same; manual Publish | VERIFIED FOR LESSON SLICE | The current state decides if it can be published |
+| FR-EVT-008, BR-EVT-005, FR-SRH-001 to 002, FR-SRH-009 | Search, Category and page size in Index | HTTP test: the Event is missing before Publish, shown after, and missing again after Cancel, with search, Category and page size 25; manual `/Events` | VERIFIED FOR LESSON SLICE | Page sizes and order unchanged |
+| FR-EVT-009, BR-EVT-006 | `EventsController.Cancel`, POST form in Manage | HTTP tests: Cancel works; Draft, Cancelled, exact start and past start are refused; manual Cancel | VERIFIED FOR LESSON SLICE | Rows compared before and after each refusal |
+| FR-EVT-010, FR-SRH-008, BR-EVT-007 | Saved Cancelled state; Details shows Published and Cancelled | HTTP test: a Cancelled Event's Details returns 200 with a cancelled notice and it is not in the catalog; manual direct link | VERIFIED FOR LESSON SLICE | Draft and missing IDs still return 404 |
+| FR-EVT-011, BR-EVT-008 | Delete confirmation page and `DeleteConfirmed` POST | HTTP tests: GET changes nothing, POST deletes an owned Draft, Published, Cancelled and someone else's Event are refused; manual Keep and Delete | PARTIAL | Registrations did not exist yet; finished in Lesson 7 |
+| FR-EVT-004, FR-EVT-006, BR-EVT-009 to 010 | Draft and Published Edit; Category check; Cancelled Edit refused | HTTP tests: a valid Published edit keeps owner, status and created time; a bad Category leaves the row unchanged; Cancelled Edit is refused; manual Published Edit | PARTIAL | The Capacity limit based on registrations was added in Lesson 7 |
+| FR-EVT-005, FR-ACC-006, BR-AUT-001 to 002, BR-AUT-004 | Manage and per-action role and owner checks | HTTP tests: anonymous and Participant denied; another Organizer gets 404 on Publish and Cancel and the row stays the same | PARTIAL | Participant and Administrator parts come later |
+| NFR-SEC-001, NFR-SEC-003 | Role and owner checks, antiforgery on POST | HTTP tests: Publish, Cancel, DeleteConfirmed and Edit without a token or without the role change nothing | VERIFIED FOR LESSON SLICE | Checked on the server, not just by hiding buttons |
+| NFR-USA-003 to 004, NFR-ACC-001 to 003 | Confirmation page, status and error messages, CSS | Messages and confirmation page seen in the browser; keyboard focus and narrow screen not recorded | IMPLEMENTED - UNVERIFIED | Still to record |
+| NFR-REL-001 to 002, AC-003, AC-005, AC-009 to 010 | Guarded changes, saved Event data, test suite | 57 of 57 tests passed | PARTIAL | Registration and capacity were covered in Lesson 7 |
