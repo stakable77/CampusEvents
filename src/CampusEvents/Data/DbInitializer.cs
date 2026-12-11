@@ -48,6 +48,7 @@ public static class DbInitializer
 		var draftStart = today.AddDays(70).AddHours(15);
 		var cancelledStart = today.AddDays(90).AddHours(20);
 		var pastStart = today.AddDays(-10).AddHours(13);
+		var studyStart = today.AddDays(60).AddHours(16);
 
 		var events = new[]
 		{
@@ -114,6 +115,19 @@ public static class DbInitializer
 				Status = EventStatus.Published,
 				CreatedAt = createdAt,
 				CategoryId = career.Id,
+				OrganizerId = organizer.Id
+			},
+			new Event
+			{
+				Title = "Study Skills Workshop",
+				Description = "A practical workshop on time management and effective study habits.",
+				Location = "Library Learning Commons",
+				StartDateTime = studyStart,
+				EndDateTime = studyStart.AddHours(1),
+				Capacity = 40,
+				Status = EventStatus.Published,
+				CreatedAt = createdAt,
+				CategoryId = academic.Id,
 				OrganizerId = organizer.Id
 			}
 		};
