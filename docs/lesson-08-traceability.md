@@ -2,7 +2,7 @@
 
 - Date: 2026-12-11
 - Environment: Windows 11, .NET SDK 10.0.404, SQL Server LocalDB (`CampusEventsDb` for manual checks; a separate temporary database per automated test)
-- Commit: Pending (written in the next small commit)
+- Commit: [3eb1dc4]
 - Automated tests: 89 run, 89 passed (68 from Lessons 2 to 7, 21 new: 7 single tests, 8 cases of two test groups, and 6 more for links and paging)
 - Migration: `EnforceCategoryNameUniqueness`. Before it, two SQL checks found no duplicate or too-long Category names. The migration only changes `Categories.Name` to `nvarchar(100)` with a case-insensitive collation and adds the unique index `IX_Categories_Name`. After applying it, SQL confirmed the migration is in the history, the column is 200 bytes (100 characters) with collation `SQL_Latin1_General_CP1_CI_AS`, and the index is unique.
 - Manual checks (browser, 2026-12-11, using the seed Organizer, the seed Administrator and an ordinary account): the registration list for an Organizer's own Event; Administration pages and the Events list with page sizes; cancelling a future Published Event (it became Cancelled and kept its Organizer); granting and removing Organizer access (after signing out and in again); creating, renaming and deleting Categories (a name that differs only by case was refused, a Category with Events could not be deleted, an unused one could); and `/Admin` as an ordinary account (Access Denied) and when not logged in (Login). All worked as expected.
