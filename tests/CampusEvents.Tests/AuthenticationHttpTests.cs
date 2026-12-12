@@ -37,6 +37,7 @@ public class AuthenticationHttpTests
         {
             builder.UseEnvironment("Testing");
             builder.UseSetting("ConnectionStrings:DefaultConnection", database.ConnectionString);
+            builder.UseSetting("RateLimiting:AccountPost:PermitLimit", "1000");
 
             // Resolve the application content root for the integration-test host.
             string solutionRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
