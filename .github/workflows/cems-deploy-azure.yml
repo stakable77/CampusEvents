@@ -33,16 +33,16 @@ jobs:
           path: deploy_package
 
       - name: Authenticate to Azure with OpenID Connect
-        uses: azure/login@v3
+        uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_151F4F04573945DEB15B778F7B31ABED }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_70B6CC740FEB4B9BA5CEE8FC846004A9 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_7C3C3886930C4C9483F2778CF6034F2D }}
 
       - name: Deploy the tested ZIP to Windows App Service
         uses: azure/webapps-deploy@v3
         with:
-          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          app-name: cems-esteban-123
           package: ./deploy_package/cems-release.zip
 
       - name: Verify live HTTPS catalog responds successfully
@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           curl --fail --show-error --silent --location \
             --retry 8 --retry-delay 10 --retry-connrefused --max-time 35 \
-            "${{ vars.AZURE_WEBAPP_URL }}/Events" \
+            "https://cems-esteban-123-h2f8azh0cde9ftc0.spaincentral-01.azurewebsites.net/Events" \
             --output /dev/null
-          echo "Live deployed URL: ${{ vars.AZURE_WEBAPP_URL }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Live deployed URL: https://cems-esteban-123-h2f8azh0cde9ftc0.spaincentral-01.azurewebsites.net" >> "$GITHUB_STEP_SUMMARY"
           echo "Deployed commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

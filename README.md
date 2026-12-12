@@ -3,7 +3,7 @@
 Course Project #1 (COMP2052) - a server-rendered ASP.NET Core MVC application with
 ASP.NET Core Identity, EF Core, SQL Server, project-owned CSS, and an xUnit test project.
 
-**Deployed application:** `https://<APP-NAME>.azurewebsites.net/Events` (replace with the real URL after deployment)
+**Deployed application:** https://cems-esteban-123-h2f8azh0cde9ftc0.spaincentral-01.azurewebsites.net/Events
 
 ## Repository layout
 
@@ -72,8 +72,8 @@ security-event logging for role changes, and one shared Event row lock used by e
 
 1. Push to `main`. `CEMS Azure Deploy` runs `CEMS CI` first; only if it passes does it deploy the same
    commit's Release ZIP to the Web App using GitHub OIDC (no stored Azure password).
-2. Repository secrets: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`.
-   Repository variable: `AZURE_WEBAPP_NAME`.
+2. Repository secrets created by Azure Deployment Center (`AZUREAPPSERVICE_CLIENTID_...`,
+   `AZUREAPPSERVICE_TENANTID_...`, `AZUREAPPSERVICE_SUBSCRIPTIONID_...`). The Web App name is `cems-esteban-123`.
 3. App Service settings (not in Git): `ASPNETCORE_ENVIRONMENT=Production` and
    `ConnectionStrings__DefaultConnection` (runtime SQL user, `Encrypt=True`).
 4. Schema: generate a reviewed script with
