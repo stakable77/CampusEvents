@@ -2,7 +2,7 @@
 
 Branch: `lesson-09-hardening-release`
 
-Commit: [fill in after the commit]
+Commit: [5a1f873]
 
 ## What was done
 
