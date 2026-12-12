@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           curl --fail --show-error --silent --location \
             --retry 8 --retry-delay 10 --retry-connrefused --max-time 35 \
-            "https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net/Events" \
+            "${{ vars.AZURE_WEBAPP_URL }}/Events" \
             --output /dev/null
-          echo "Live deployed URL: https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net" >> "$GITHUB_STEP_SUMMARY"
+          echo "Live deployed URL: ${{ vars.AZURE_WEBAPP_URL }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Deployed commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
