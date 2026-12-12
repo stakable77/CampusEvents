@@ -26,3 +26,31 @@
 | Narrow viewport | Passed: readable at 375px, no horizontal scrolling |
 | Invalid action | Passed: `/Events/NoSuchAction` returns 404 |
 | Diagnostic trace | Passed: log shows "Handling request for the CEMS Events page." |
+---
+
+# CEMS Lesson 2 — Working Traceability Evidence
+
+- Check date: 2026-12-11
+- Database: SQL Server LocalDB, `CampusEventsDb`
+- Last repository commit: [96d747d]
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| FR-SRH-001 / BR-EVT-005 | `EventsController.Index`; `Views/Events/Index.cshtml` | `dotnet test`; `/Events` in browser | IMPLEMENTED—UNVERIFIED | Published/upcoming query. |
+| FR-SRH-002 | `EventsController.Index` | Ordering test; visible order | IMPLEMENTED—UNVERIFIED | Start time, then ID. |
+| FR-SRH-003 | `EventsController.Details`; `Views/Events/Details.cshtml` | Draft/missing-ID 404 test; Details in browser | IMPLEMENTED—UNVERIFIED | Controlled 404. |
+| BR-EVT-001 / 003 / 004, BR-CAT-002 | `ApplicationDbContext`; `InitialCemsCatalog` migration | Constraint and FK inspection | IMPLEMENTED—UNVERIFIED | Check constraints and restricted delete. |
+
+**Evidence context:** Date: 2026-12-11 | Environment / dataset: Windows, LocalDB, 5 seed Events | Observed outcome: `dotnet build` succeeded; `dotnet test`: 2 passed, 0 failed, 0 skipped; manual checks below | Commit: 96d747d
+
+## Manual checks
+
+| Scenario | Actual result |
+| --- | --- |
+| `/Events` shows only the 2 public Events | Passed: Library Research Night and Career Networking Lunch shown |
+| Draft, Cancelled and past Events hidden | Passed: 5 rows in Events table, only 2 shown on the page |
+| Data persists after restart | Passed: same two Events after restarting the app |
+| Details page shows the Event fields | Passed: clicking a title opens its Details page with the fields |
+| `/Events/Details/999999` and a Draft ID return 404 | `999999`: Event Not Found page shown. Draft (ID 3): HTTP 404. Public Events (ID 1, 2): HTTP 200 |
+| Keyboard and narrow viewport | Narrow viewport: no horizontal scrolling. Keyboard: Passed |
+| Constraints and foreign keys in the database | Passed |
